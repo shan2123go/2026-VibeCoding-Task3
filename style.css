@@ -1,0 +1,90 @@
+:root {
+    --bg-gray: #EBEBEB;      /* 圖片底色 */
+    --accent-orange: #FF9500; /* 圖片橘色 */
+    --accent-dark: #333333;   /* 圖片深灰 */
+    --white: #FFFFFF;
+    --border-radius: 24px;
+}
+
+body {
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--accent-dark);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container { width: 100%; max-width: 480px; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.brand h1 { font-size: 1.4rem; margin: 0; font-weight: 800; }
+.emoji { font-size: 1.6rem; }
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 0px rgba(0,0,0,0.05);
+    border: 1.5px solid #DDD;
+}
+
+h3 { margin-top: 0; font-size: 1.1rem; color: var(--accent-dark); border-left: 6px solid var(--accent-orange); padding-left: 10px; }
+
+/* 表單 */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.group { margin-bottom: 15px; }
+label { display: block; font-size: 0.85rem; font-weight: 700; color: #888; margin-bottom: 5px; }
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #F0F0F0;
+    border-radius: 12px;
+    background: #FAFAFA;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+input:focus { border-color: var(--accent-orange); outline: none; }
+
+.btn-auth, .btn-submit {
+    background: var(--accent-dark);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--accent-orange);
+    padding: 16px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* 數據顯示 */
+.card-header { display: flex; justify-content: flex-end; margin-bottom: 15px; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+.summary-item p { font-size: 1.8rem; font-weight: 900; margin: 5px 0; }
+.text-orange { color: var(--accent-orange); }
+
+/* 圖表容器 */
+.chart-box { width: 220px; height: 220px; margin: 0 auto 20px; }
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed #EEE;
+    font-size: 0.95rem;
+}

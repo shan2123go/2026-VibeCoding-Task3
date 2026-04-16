@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖果記帳工具</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <span class="emoji">👻</span>
+                <h1>糖果記帳</h1>
+            </div>
+            <button id="auth_btn" class="btn-auth">Google 登入</button>
+        </header>
+
+        <main id="main_content" style="display:none;">
+            <section class="card summary-card">
+                <div class="card-header">
+                    <input type="month" id="month_filter">
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <small>月份收入</small>
+                        <p id="total_income" class="text-dark">$0</p>
+                    </div>
+                    <div class="summary-item">
+                        <small>月份支出</small>
+                        <p id="total_expense" class="text-orange">$0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card chart-card">
+                <h3>分類支出比例</h3>
+                <div class="chart-box">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div id="category_report"></div>
+            </section>
+
+            <section class="card form-card">
+                <h3>新增紀錄</h3>
+                <form id="record_form">
+                    <div class="row">
+                        <div class="group">
+                            <label>日期</label>
+                            <input type="date" id="input_date" required>
+                        </div>
+                        <div class="group">
+                            <label>類型</label>
+                            <select id="input_type" required>
+                                <option value="支出">支出</option>
+                                <option value="收入">收入</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <label>分類</label>
+                        <select id="input_category" required>
+                            <option value="">載入中...</option>
+                        </select>
+                    </div>
+                    <div class="group">
+                        <label>金額</label>
+                        <input type="number" id="input_amount" placeholder="0" required>
+                    </div>
+                    <div class="group">
+                        <label>支付方式</label>
+                        <select id="input_payment" required>
+                            <option value="">載入中...</option>
+                        </select>
+                    </div>
+                    <div class="group">
+                        <label>備註</label>
+                        <input type="text" id="input_desc" placeholder="寫點什麼...">
+                    </div>
+                    <button type="submit" class="btn-submit">儲存這筆紀錄</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
+    <script src="app.js"></script>
+</body>
+</html>
